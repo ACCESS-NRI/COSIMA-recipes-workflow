@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       recipes_ref:
-        description: 'COSIMA/cosima-recipes branch, tag, or SHA to test'
+        description: 'COSIMA/cosima-recipes branch, tag, or SHA to test, or latest-tag for the newest release tag'
         required: true
-        default: 'main'
+        default: 'latest-tag'
       resource_profile:
         description: 'Resource profile on normalbw queue'
         type: choice

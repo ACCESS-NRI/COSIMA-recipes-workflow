@@ -10,6 +10,8 @@ import sys
 from pathlib import PurePosixPath
 from typing import Any
 
+from recipes_ref import resolve_recipes_ref
+
 SAFE_VALUE = re.compile(r"^[A-Za-z0-9_./:+@=-]+$")
 SAFE_RESOURCE = re.compile(r"^[A-Za-z0-9_./:+-]+$")
 SAFE_WALLTIME = re.compile(r"^\d{2}:\d{2}:\d{2}$")
@@ -92,6 +94,11 @@ def main() -> None:
 
     # Validate values passed to shell/PBS. This is intentionally conservative.
     require_safe_value("repository_url", planned["repository_url"])
+    require_safe_value("recipes_ref", planned["recipes_ref"])
+    try:
+        planned["recipes_ref"] = resolve_recipes_ref(planned["recipes_ref"], planned["repository_url"])
+    except Exception as error:  # noqa: BLE001 - report any lookup failure as a planning error
+        fail(f"could not resolve recipes_ref {planned['recipes_ref']!r}: {error}")
     require_safe_value("recipes_ref", planned["recipes_ref"])
     require_safe_value("project", planned["project"])
     require_safe_value("queue", planned["queue"])

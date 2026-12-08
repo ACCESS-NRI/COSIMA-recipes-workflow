@@ -3,7 +3,7 @@
   "defaults": {
     "type": "cosima",
     "repository_url": "https://github.com/COSIMA/cosima-recipes.git",
-    "recipes_ref": "main",
+    "recipes_ref": "latest-tag",
     "project": "tm70",
     "queue": "normal",
     "walltime": "00:30:00",

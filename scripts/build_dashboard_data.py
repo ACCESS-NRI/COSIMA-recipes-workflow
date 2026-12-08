@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from recipes_ref import LATEST_TAG
+
 DEFAULT_ENVIRONMENT = "conda/analysis3"
 STYLE_META = {
     "01-Cooking-Tutorials": {
@@ -221,6 +223,16 @@ def load_selected_environments(path: Path | None) -> list[str]:
     return sorted(environments, key=environment_sort_key, reverse=True)
 
 
+def source_ref(runs: list[dict[str, Any]], defaults: dict[str, Any]) -> str:
+    """Return the COSIMA Recipes ref that the imported runs tested, or else the configured one."""
+    for run in runs:
+        if run.get("recipes_ref"):
+            return run["recipes_ref"]
+    ref = defaults.get("recipes_ref", "main")
+    # LATEST_TAG is resolved when a run is planned; without a run there's no tag to link to.
+    return "main" if ref == LATEST_TAG else ref
+
+
 def build_dashboard(
     defaults_path: Path,
     manifest_path: Path,
@@ -281,7 +293,7 @@ def build_dashboard(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "repository": "ACCESS-NRI/COSIMA-recipes-workflow",
         "source_repository": defaults.get("repository_url", "https://github.com/COSIMA/cosima-recipes.git"),
-        "source_ref": defaults.get("recipes_ref", "main"),
+        "source_ref": source_ref(runs, defaults),
         "default_environment": default_env,
         "environments": environments,
         "views": ["overview", "cards", "table", "detail"],

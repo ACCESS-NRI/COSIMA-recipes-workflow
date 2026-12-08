@@ -8,9 +8,9 @@ on:
         required: true
         default: '02-Easy-Recipes/Barotropic_Streamfunction.ipynb'
       recipes_ref:
-        description: 'COSIMA/cosima-recipes branch, tag, or SHA to test'
+        description: 'COSIMA/cosima-recipes branch, tag, or SHA to test, or latest-tag for the newest release tag'
         required: true
-        default: 'main'
+        default: 'latest-tag'
       conda_module:
         description: 'Analysis environment module to load on Gadi'
         required: true
